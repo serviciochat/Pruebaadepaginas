@@ -77,6 +77,15 @@ $('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const video=$('roomVideo');if(video){video.playbackRate=.82;const play=video.play();if(play&&play.catch)play.catch(()=>{});}
+document.querySelectorAll('.feature-image').forEach(card=>{
+  const photo=card.querySelector('img');
+  card.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    photo.style.transform='scale(1.08) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*7)+'deg)';
+  });
+  card.addEventListener('pointerleave',()=>{photo.style.transform='scale(1.04) rotateX(0) rotateY(0)'});
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 renderCart();
 </script>
